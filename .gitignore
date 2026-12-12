@@ -1,0 +1,12 @@
+# local Python environment (rebuild with requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# datasets and caches: 1.7 GB, download them as described in README.md
+data/
+
+# editor / OS files
+.DS_Store
+*.swp
+~$*

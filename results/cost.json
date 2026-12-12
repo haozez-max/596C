@@ -1,0 +1,34 @@
+{
+ "MLP": {
+  "params": 328838,
+  "cpu_ms_per_window": 0.028736030023234587,
+  "flops_profiler": 656896
+ },
+ "CNN": {
+  "params": 166086,
+  "cpu_ms_per_window": 0.24210746322448057,
+  "flops_profiler": 1536
+ },
+ "LSTM": {
+  "params": 204038,
+  "cpu_ms_per_window": 1.0942430899012834,
+  "flops_profiler": 2560
+ },
+ "GRU": {
+  "params": 153222,
+  "cpu_ms_per_window": 2.4709358101245016,
+  "flops_profiler": 38667776
+ },
+ "SVM": {
+  "n_features": 225,
+  "n_support_vectors": 1743,
+  "stored_values": 392175,
+  "cpu_ms_per_window": 2.83521973004099,
+  "note": "includes feature extraction"
+ },
+ "SVM561_linear": {
+  "params": 3372,
+  "cpu_ms_per_window_excl_features": 0.15873539339130124,
+  "note": "561-feature extraction (MATLAB, not public as code) not included"
+ }
+}

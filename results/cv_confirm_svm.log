@@ -1,0 +1,3 @@
+SVM561_linear: CV acc 92.1 ± 4.0  f1 92.1 ± 4.1
+SVMsimple_BGT: CV acc 91.2 ± 3.6  f1 91.1 ± 3.7
+SVMsimple_INV: CV acc 77.1 ± 3.7  f1 78.1 ± 4.2
