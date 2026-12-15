@@ -48,9 +48,9 @@ class RNN(nn.Module):
         return self.head(out[:, -1])
 
 
-def build(name, c_in, n_classes=6):
+def build(name, c_in, n_classes=6, length=128):
     if name == "MLP":
-        return MLP(c_in, n_classes)
+        return MLP(c_in, n_classes, length=length)
     if name == "CNN":
         return CNN1D(c_in, n_classes)
     if name == "LSTM":

@@ -62,7 +62,7 @@ def train_dl(name, Xtr, ytr, spec="BGT", aug="none", seed=0, epochs=40, bs=64, l
 
     X = torch.from_numpy(Xtr).to(device)
     y = torch.from_numpy(ytr).to(device)
-    model = build(name, n_channels(spec)).to(device)
+    model = build(name, n_channels(spec), length=Xtr.shape[1]).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=wd)
     steps = epochs * ((len(X) + bs - 1) // bs)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=steps, pct_start=0.1)

@@ -300,7 +300,7 @@ cv_dl, cv_svm = R / "cv_confirm.json", R / "cv_confirm_svm.json"
 if cv_dl.exists() and cv_svm.exists():
     a, b = json.load(open(cv_dl)), json.load(open(cv_svm))
     md += ["## 6. Check without the test set: 3-fold subject CV on the 21 training subjects", "",
-           "Subject-to-subject spread is large (±2–4 points), so gaps of 1–3 points between the top models are not decisive.", "",
+           "Legacy SD covers three folds for SVM and six fold/seed runs for CNN. It does not measure person-to-person spread.", "",
            "| Model | CV accuracy (%) | CV macro-F1 (%) |", "|---|---|---|"]
     for k, nm in [("SVM561_linear", "SVM, official 561 features"), ("SVMsimple_BGT", "SVM, simple features (all 9 ch)"),
                   ("SVMsimple_INV", "SVM, simple features (invariant 4 ch)")]:

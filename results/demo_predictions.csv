@@ -1,0 +1,7 @@
+window,predicted_activity,true_activity
+0,Walking,Walking
+1,Upstairs,Upstairs
+2,Downstairs,Downstairs
+3,Sitting,Sitting
+4,Standing,Standing
+5,Lying,Lying

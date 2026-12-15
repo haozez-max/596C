@@ -15,15 +15,24 @@ import torch
 
 TRIAD = {"B": slice(0, 3), "G": slice(3, 6), "T": slice(6, 9)}
 INPUT_SPECS = ["B", "G", "T", "BG", "BT", "GT", "BGT", "INV"]
+INVARIANT = {"INV": 4}
+
+
+def center_crop(x, length):
+    """Keep the same examples and labels."""
+    if not 0 < length <= x.shape[1]:
+        raise ValueError(f"Invalid window length {length} for {x.shape[1]} samples")
+    start = (x.shape[1] - length) // 2
+    return x[:, start:start + length]
 
 
 def n_channels(spec):
-    return 4 if spec == "INV" else 3 * len(spec)
+    return INVARIANT.get(spec, 3 * len(spec))
 
 
 def derive(x, spec):
     """x: [N, L, 9] raw windows -> [N, L, C] model input (unnormalised)."""
-    if spec == "INV":
+    if spec in INVARIANT:
         body, gyro, total = x[..., 0:3], x[..., 3:6], x[..., 6:9]
         g = total - body
         g_hat = g / g.norm(dim=-1, keepdim=True).clamp_min(1e-6)

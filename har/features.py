@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from scipy import stats
 
-from .transforms import TRIAD, derive
+from .transforms import INVARIANT, TRIAD, derive
 
 FS = 50.0
 BANDS = [(0.3, 1), (1, 3), (3, 6), (6, 12), (12, 25)]
@@ -39,8 +39,8 @@ def _per_channel(x):
 def extract(x, spec):
     """x: [N, L, 9] raw windows (numpy) -> feature matrix for the given input spec."""
     xt = torch.from_numpy(np.ascontiguousarray(x))
-    if spec == "INV":
-        return _per_channel(derive(xt, "INV").numpy()).astype(np.float32)
+    if spec in INVARIANT:
+        return _per_channel(derive(xt, spec).numpy()).astype(np.float32)
     blocks = []
     for c in spec:
         tri = x[..., TRIAD[c]]
